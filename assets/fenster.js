@@ -15,7 +15,9 @@
   d.querySelectorAll('[data-schliesse]').forEach(b => b.addEventListener('click', zu));
   let downAufRand = false;  // nur schließen, wenn Klick am Rand beginnt und endet (nicht bei Textauswahl)
   d.addEventListener('mousedown', e => { downAufRand = e.target === d; });
-  d.addEventListener('click', e => { if (e.target === d && downAufRand) zu(); downAufRand = false; });
+  let upAufRand = false;
+  d.addEventListener('mouseup', e => { upAufRand = e.target === d; });
+  d.addEventListener('click', e => { if (e.target === d && downAufRand && upAufRand) zu(); downAufRand = upAufRand = false; });
   d.addEventListener('close', bereinige);
   const folgeHash = () => { if (location.hash === HASH) auf(); else if (d.open) d.close(); };
   addEventListener('hashchange', folgeHash);
