@@ -59,7 +59,7 @@ h2 { font-family: "Lora", serif; font-weight: 500; font-size: clamp(28px, 3.4vw,
 .p-name { font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 .p-als { font-size: 13px; color: var(--creme-70); }
 .p-als strong { font-family: "Cinzel", serif; font-weight: 700; font-size: 17px; letter-spacing: .04em; color: var(--laterne); }
-.bald { font-family: "IM Fell English", serif; font-size: clamp(36px, 4.6vw, 60px); color: var(--laterne); line-height: 1; white-space: nowrap; text-shadow: 0 0 30px rgba(244,163,64,.3); }
+.bald { font-family: "IM Fell English", serif; font-size: clamp(32px, 3.8vw, 52px); color: var(--laterne); line-height: 1; white-space: nowrap; text-shadow: 0 0 30px rgba(244,163,64,.3); }
 /* 3 Studio */
 .werte { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-top: var(--s5); }
 .wert { border-top: 2px solid var(--laterne); padding-top: var(--s3); }
@@ -147,12 +147,14 @@ body:has(.fenster[open]) { overflow: hidden; }
   .patrone, .systeme { grid-template-columns: 1fr; }
   .zahlen { grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s2); }
 }
-/* Nur PC: Knopf als Hauptaktion, Fenster breiter, Schrift wächst mit (Lucs Abnahme 23.11.) */
-@media (min-width: 761px) {
+/* Ab 1000 px Breite (PC): Knopf als Hauptaktion, Fenster breiter, Fenstertexte größer (Lucs Abnahme 23.11.).
+   Erst ab 1000 px, damit Titel und Knopf nebeneinander passen und drei Patron-Spalten Platz haben. */
+@media (min-width: 1000px) {
   .spiel-rechts { align-items: center; }
   button.mehr { background: var(--laterne); color: var(--tiefblau); border-color: var(--laterne); font-size: 16px; font-weight: 700; padding: 20px 38px; box-shadow: 0 0 34px rgba(244,163,64,.28); }
-  button.mehr:hover { background: #f7b462; }
+  button.mehr:hover { background: color-mix(in srgb, var(--laterne) 85%, white); }
   .fenster { width: min(1120px, 100% - 48px); }
+  .fenster-kopf { padding-left: 80px; padding-right: 80px; }
   .fenster-inhalt { padding: var(--s5) 80px; }
   .fenster .text { font-size: 19px; max-width: 68ch; }
   .pf-zeile { font-size: 32px; }
