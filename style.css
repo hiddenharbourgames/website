@@ -106,6 +106,7 @@ footer .innen { display: flex; justify-content: space-between; gap: var(--s2); }
 .spiel-rechts { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s3); }
 button.rand { background: none; font-family: inherit; cursor: pointer; }
 button.rand:hover { background: rgba(244,163,64,.12); }
+html { scrollbar-gutter: stable; }
 body:has(.fenster[open]) { overflow: hidden; }
 .fenster { margin: auto; width: min(920px, 100% - 32px); max-height: min(90vh, 100dvh - 32px); padding: 0; border: 1px solid rgba(244,163,64,.45); border-radius: var(--radius); background: var(--tiefblau); color: var(--creme); box-shadow: 0 30px 90px rgba(0,0,0,.6); overflow: hidden; }
 .fenster[open] { display: flex; flex-direction: column; }
@@ -113,7 +114,8 @@ body:has(.fenster[open]) { overflow: hidden; }
 .fenster-kopf { display: flex; justify-content: space-between; align-items: center; padding: var(--s2) var(--s4); border-bottom: 1px solid var(--linie); }
 .fenster-kopf .etikett { margin: 0; }
 .schliessen { width: 44px; height: 44px; border: 1px solid var(--linie); border-radius: var(--radius); background: none; color: var(--creme); font-size: 26px; line-height: 1; cursor: pointer; }
-.schliessen:hover, .schliessen:focus-visible { border-color: var(--laterne); color: var(--laterne); outline: none; }
+.schliessen:hover { border-color: var(--laterne); color: var(--laterne); }
+.schliessen:focus-visible { outline: 2px solid var(--creme); outline-offset: 3px; }
 .fenster-inhalt { overflow-y: auto; overscroll-behavior: contain; padding: var(--s5) var(--s5) var(--s5); }
 .pf-start .titel { font-size: clamp(40px, 6vw, 72px); }
 .pf-zeile { font-family: "IM Fell English", serif; font-size: clamp(22px, 2.6vw, 30px); color: var(--creme); margin-top: var(--s2); }
@@ -123,7 +125,7 @@ body:has(.fenster[open]) { overflow: hidden; }
 .pf-seite { font-family: "Cinzel", serif; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--creme-70); margin: var(--s4) 0 var(--s2); }
 .patrone { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
 .patron { border-top: 2px solid var(--farbe); padding-top: var(--s3); }
-.patron h3 { font-family: "Cinzel", serif; font-weight: 700; font-size: 30px; letter-spacing: .06em; text-transform: uppercase; color: var(--farbe); text-shadow: 0 0 24px color-mix(in srgb, var(--farbe) 35%, transparent); }
+.patron h4 { font-family: "Cinzel", serif; font-weight: 700; font-size: 30px; letter-spacing: .06em; text-transform: uppercase; color: var(--farbe); text-shadow: 0 0 24px color-mix(in srgb, var(--farbe) 35%, transparent); }
 .patron .vibe { font-family: "IM Fell English", serif; font-size: 19px; color: var(--creme); margin: 6px 0 var(--s1); }
 .patron p { font-family: "Lora", serif; color: var(--creme-70); font-size: 15.5px; line-height: 1.65; }
 .patron em { color: var(--farbe); font-style: italic; }
@@ -133,6 +135,8 @@ body:has(.fenster[open]) { overflow: hidden; }
 .ablauf strong { color: var(--creme); font-weight: 600; }
 .pf-boss { font-family: "IM Fell English", serif; font-size: clamp(20px, 2.2vw, 24px); color: var(--laterne); margin-top: var(--s4); }
 .pf-hinweis { font-size: 13px; color: var(--creme-70); font-style: italic; margin-bottom: var(--s3); }
+.fenster .wert h4 { font-size: 15px; font-weight: 700; letter-spacing: .06em; margin-bottom: var(--s1); }
+.fenster h3.etikett { font-family: inherit; }
 .systeme { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s3); }
 .zahlen { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); text-align: center; }
 .zahlen strong { display: block; font-family: "Cinzel", serif; font-weight: 600; font-size: clamp(40px, 5vw, 60px); color: var(--laterne); line-height: 1; text-shadow: 0 0 30px rgba(244,163,64,.25); }
