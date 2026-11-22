@@ -110,7 +110,7 @@ body:has(.fenster[open]) { overflow: hidden; }
 .fenster { margin: auto; width: min(920px, 100% - 32px); max-height: min(90vh, 100dvh - 32px); padding: 0; border: 1px solid rgba(244,163,64,.45); border-radius: var(--radius); background: var(--tiefblau); color: var(--creme); box-shadow: 0 30px 90px rgba(0,0,0,.6); overflow: hidden; }
 .fenster[open] { display: flex; flex-direction: column; }
 .fenster::backdrop { background: rgba(5,8,16,.78); backdrop-filter: blur(3px); }
-.fenster-kopf { display: flex; justify-content: space-between; align-items: center; padding: var(--s2) var(--s4); border-bottom: 1px solid var(--linie); }
+.fenster-kopf { display: flex; justify-content: space-between; align-items: center; padding: var(--s2) var(--s5); border-bottom: 1px solid var(--linie); }
 .fenster-kopf .etikett { margin: 0; }
 .schliessen { width: 44px; height: 44px; border: 1px solid var(--linie); border-radius: var(--radius); background: none; color: var(--creme); font-size: 26px; line-height: 1; cursor: pointer; }
 .schliessen:hover { border-color: var(--laterne); color: var(--laterne); }
@@ -151,10 +151,10 @@ body:has(.fenster[open]) { overflow: hidden; }
 @media (min-width: 1000px) {
   .spiel-rechts { align-items: center; }
   button.mehr { background: var(--laterne); color: var(--tiefblau); border-color: var(--laterne); font-size: 16px; font-weight: 700; padding: 20px 38px; box-shadow: 0 0 34px rgba(244,163,64,.28); }
-  button.mehr:hover { background: color-mix(in srgb, var(--laterne) 85%, white); }
-  .fenster { width: min(1120px, 100% - 48px); }
-  .fenster-kopf { padding-left: 80px; padding-right: 80px; }
-  .fenster-inhalt { padding: var(--s5) 80px; }
+  button.mehr:hover { background: #f7b462; }
+  .fenster { --rand: 80px; width: min(1120px, 100% - 48px); }
+  .fenster-kopf { padding-left: var(--rand); padding-right: var(--rand); }
+  .fenster-inhalt { padding: var(--s5) var(--rand); }
   .fenster .text { font-size: 19px; max-width: 68ch; }
   .pf-zeile { font-size: 32px; }
   .pf-h, .fenster .wert h4 { font-size: 17px; }
